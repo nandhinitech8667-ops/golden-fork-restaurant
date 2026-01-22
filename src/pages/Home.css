@@ -1,0 +1,201 @@
+/* Golden Rotating Logo */
+.golden-logo-container {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 25px;
+  background:#dfb52b;
+  backdrop-filter: blur(15px);
+  border: 2px solid rgba(201, 163, 94, 0.3);
+  border-radius: 50px;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 20px rgba(201, 163, 94, 0.3);
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+.golden-logo-badge {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #c9a35e, #b8934a);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.3rem;
+  color: white;
+  animation: badgeSpin 6s linear infinite;
+  border: 3px solid #d4af37;
+  box-shadow: 
+    0 0 15px rgba(201, 163, 94, 0.5),
+    inset 0 0 10px rgba(255, 255, 255, 0.1);
+}
+
+.golden-logo-text {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(
+    135deg,
+    #c9a35e 0%,
+    #d4af37 25%,
+    #ffd700 50%,
+    #d4af37 75%,
+    #c9a35e 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: 
+    logoGlow 4s ease-in-out infinite,
+    gradientShift 6s ease infinite;
+  text-shadow: 
+    0 0 10px rgba(201, 163, 94, 0.5),
+    0 0 20px rgba(212, 175, 55, 0.3);
+}
+
+.golden-fork-icon {
+  margin-left: 5px;
+  display: inline-block;
+  animation: forkBob 2s ease-in-out infinite;
+}
+
+/* Logo Animations */
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0);
+  }
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+    box-shadow: 
+      0 15px 40px rgba(0, 0, 0, 0.5),
+      0 0 30px rgba(201, 163, 94, 0.5);
+  }
+}
+
+@keyframes badgeSpin {
+  0% {
+    transform: rotate(0deg);
+    background: linear-gradient(135deg, #c9a35e, #b8934a);
+  }
+  50% {
+    background: linear-gradient(135deg, #b8934a, #d4af37);
+  }
+  100% {
+    transform: rotate(360deg);
+    background: linear-gradient(135deg, #c9a35e, #b8934a);
+  }
+}
+
+@keyframes logoGlow {
+  0%, 100% {
+    filter: brightness(1);
+  }
+  50% {
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes forkBob {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(10deg);
+  }
+}
+
+/* Simple Golden Rotating Logo */
+.simple-golden-logo {
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #c9a35e, #d4af37, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  display: inline-block;
+  animation: 
+    simpleRotate 8s linear infinite,
+    goldGlow 3s ease-in-out infinite;
+  text-shadow: 0 0 15px rgba(212, 175, 55, 0.7);
+  padding: 10px 20px;
+  border-radius: 15px;
+  border: 2px solid rgba(201, 163, 94, 0.3);
+  background: rgba(10, 10, 20, 0.3);
+}
+
+@keyframes simpleRotate {
+  from { 
+    transform: rotateY(0deg) scale(1);
+  }
+  50% {
+    transform: rotateY(180deg) scale(1.05);
+  }
+  to { 
+    transform: rotateY(360deg) scale(1);
+  }
+}
+
+@keyframes goldGlow {
+  0%, 100% { 
+    filter: brightness(1) drop-shadow(0 0 10px rgba(201, 163, 94, 0.5));
+  }
+  50% { 
+    filter: brightness(1.3) drop-shadow(0 0 20px rgba(201, 163, 94, 0.7));
+  }
+}
+
+/* Responsive adjustments for logo */
+@media (max-width: 768px) {
+  .golden-logo-container {
+    top: 10px;
+    padding: 8px 15px;
+  }
+  
+  .golden-logo-badge {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  
+  .golden-logo-text {
+    font-size: 1.3rem;
+  }
+  
+  .simple-golden-logo {
+    font-size: 2rem;
+    padding: 8px 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .golden-logo-container {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border-radius: 25px;
+  }
+  
+  .golden-logo-text {
+    font-size: 1.1rem;
+  }
+  
+  .simple-golden-logo {
+    font-size: 1.5rem;
+  }
+}
